@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pocket-ai-trading-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: POCKET_DEMO
+        value: "true"
+      - key: LIVE_TRADING
+        value: "false"
+      - key: POCKET_SSID
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
